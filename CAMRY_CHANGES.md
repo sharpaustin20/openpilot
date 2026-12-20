@@ -1,5 +1,8 @@
 # Camry SE 2020 branch
 
+This is the technical change log. For an overview, setup, hardware, rules, settings and
+history, start at [docs/camry/README.md](docs/camry/README.md).
+
 Personal sunnypilot branch for one car:
 
 - **Car:** 2020 Toyota Camry SE (4-cyl, TSS-P, limited-speed ACC)
@@ -292,6 +295,19 @@ Personal sunnypilot branch for one car:
      slower car (60 to 50 mph: 56 s instead of 38) and brakes a little
      firmer for cut-ins (-1.36 instead of -1.22 m/s²). The glide band and
      the far-gap weight did not help on the bench and stay off.
+
+9. **Fan settings page** (`selfdrive/ui/sunnypilot/layouts/settings/fan.py`, `system/hardware/fan_mode.py`,
+   `system/hardware/fan_controller.py`, `system/hardware/hardwared.py`, Settings > Fan; PRs #1 and #2)
+   - Fan Mode: Auto (stock logic, stored as -1), Auto (testing) (the larger of
+     stock and 0% at 40 °C rising to 100% at 90 °C, stored as -2), or manual
+     0-100% in 20% steps. Stored in `/data/fan_mode` (not a Params key: the
+     prebuilt release deletes unknown keys at boot); missing or invalid = Auto.
+   - The stock 30% fan limit with the car off is removed in every mode.
+   - Manual levels never run slower than Auto at any temperature and never
+     under 30% while driving. Overheated/critical forces 100%; thermal
+     shutdowns are unchanged.
+   - The page shows commanded % and actual RPM, thermal status and the
+     CPU/GPU/memory/PMIC/modem temperatures.
 
 ## Updating
 
